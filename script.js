@@ -274,14 +274,12 @@ gform.addEventListener('submit', e => {
   a.click();
   a.remove();
 });
-
-/* ---------- live terminal readout ---------- */
-setInterval(() => {
-  const m = document.getElementById('mouse-line');
-  if (m) {
-    m.textContent =
-      `[MOUSE]  x=${S.gx.toFixed(3)} y=${S.gy.toFixed(3)} | ` +
-      `yaw=${S.gx.toFixed(2)} pitch=${S.gy.toFixed(2)} | ` +
-      `pupil=${S.pupil.toFixed(2)}`;
-  }
-}, 120);
+/* ---------- terminal text (decorative, static) ---------- */
+const logEl = document.getElementById('log');
+logEl.innerHTML = [
+  '<span>PS G:\\eye_space> python crimson_eye.py</span>',
+  '<span class="err">[ENGINE] Eye - Crimson :: 3D Spherical Ink ASCII (12,432 glyphs)</span>',
+  '<span class="ok">[SHADER] Gothic 3-Tone Xerox Ramp | 60.0 FPS | Cursor Hook: ON</span>',
+  '<span class="dim">[MOUSE]  x=0.000 y=0.000 | yaw=0.00 pitch=0.00 | pupil=0.50</span>',
+  '<span class="dim">[LIDS]   blink every 3.2s | glitch band: idle</span>'
+].join('\n');
