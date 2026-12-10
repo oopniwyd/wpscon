@@ -1,1 +1,32 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eye - Crimson</title>
+<meta name="description" content="Eye - Crimson: an animated crimson ASCII eye inside a mock code editor and terminal, by Fwebyon11,11. Includes a search bar for Google, Wikipedia and YouTube.">
+<meta name="author" content="Fwebyon11,11">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+
+  <!-- Code editor -->
+  <div class="editor">
+    <div class="tabs">
+      <div class="tab">eye_space — crimson_eye.py</div>
+      <div class="tab on">crimson_eye.py ×</div>
+    </div>
+    <div class="code"><span class="ln">128</span><span class="k">class</span> <span class="f">Eye</span>:
+<span class="ln">129</span>    <span class="s">"""Procedural eye: iris, pupil, lids and ink-ramp shading."""</span>
+<span class="ln">130</span>    <span class="k">def</span> <span class="f">__init__</span>(<span class="v">self</span>, <span class="v">seed</span>: <span class="n">int</span> = <span class="n">7</span>):
+<span class="ln">131</span>        <span class="v">self</span>.rng = np.random.default_rng(<span class="v">seed</span>)
+<span class="ln">132</span>        <span class="v">self</span>.pupil_scale = <span class="n">0.5</span>
+<span class="ln">133</span>        <span class="v">self</span>.lid_open = <span class="n">1.0</span>
+<span class="ln">134</span>
+<span class="ln">135</span>    <span class="k">def</span> <span class="f">update</span>(<span class="v">self</span>, <span class="v">t</span>: <span class="n">float</span>, <span class="v">target_yaw</span>: <span class="n">float</span>):
+<span class="ln">136</span>        <span class="v">self</span>.yaw += (<span class="v">target_yaw</span> - <span class="v">self</span>.yaw) * <span class="n">0.12</span>
+<span class="ln">137</span>        <span class="v">base_open</span> = <span class="n">0.5</span> + <span class="n">0.5</span> * np.sin(<span class="v">t</span> * <span class="n">0.9</span>)
+<span class="ln">138</span>        <span class="k">return</span> np.clip(<span class="v">base_open</span>, <span class="n">0.02</span>, <span class="n">0.88</span>)
