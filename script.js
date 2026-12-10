@@ -1,3 +1,4 @@
+cd /mnt/user-data/outputs && cat > script.js <<'EOF'
 /* ---------- fit the 576x1024 layout to any screen ---------- */
 const frame = document.getElementById('frame');
 
@@ -18,32 +19,15 @@ if (window.visualViewport) {
 }
 fit();
 
-/* ---------- terminal text ---------- */
+/* ---------- terminal text (decorative, static) ---------- */
 const logEl = document.getElementById('log');
-
-const lines = [
-  { c: '',    t: 'PS G:\\eye_space> python crimson_eye.py' },
-  { c: 'err', t: '[ENGINE] Eye - Crimson :: 3D Spherical Ink ASCII (12,432 glyphs)' },
-  { c: 'ok',  t: '[SHADER] Gothic 3-Tone Xerox Ramp | 60.0 FPS | Cursor Hook: ON' },
-  { c: 'dim', id: 'mouse-line', t: '[MOUSE]  x=0.000 y=0.000 | yaw=0.00 pitch=0.00 | pupil=0.50' },
-  { c: 'dim', t: '[LIDS]   blink every 3.2s | glitch band: idle' },
-];
-
-let shown = 0;
-
-function typeLines() {
-  if (shown < lines.length) {
-    const l = lines[shown++];
-    const idAttr = l.id ? ` id="${l.id}"` : '';
-    const cls = l.c ? ` class="${l.c}"` : '';
-    logEl.insertAdjacentHTML(
-      'beforeend',
-      `<span${idAttr}${cls}>${l.t.replace(/</g, '&lt;')}</span>\n`
-    );
-    setTimeout(typeLines, 380);
-  }
-}
-typeLines();
+logEl.innerHTML = [
+  '<span>PS G:\\eye_space> python crimson_eye.py</span>',
+  '<span class="err">[ENGINE] Eye - Crimson :: 3D Spherical Ink ASCII (12,432 glyphs)</span>',
+  '<span class="ok">[SHADER] Gothic 3-Tone Xerox Ramp | 60.0 FPS | Cursor Hook: ON</span>',
+  '<span class="dim">[MOUSE]  x=0.000 y=0.000 | yaw=0.00 pitch=0.00 | pupil=0.50</span>',
+  '<span class="dim">[LIDS]   blink every 3.2s | glitch band: idle</span>'
+].join('\n');
 
 /* ---------- eye canvas ---------- */
 const canvas = document.getElementById('eye');
@@ -274,12 +258,5 @@ gform.addEventListener('submit', e => {
   a.click();
   a.remove();
 });
-/* ---------- terminal text (decorative, static) ---------- */
-const logEl = document.getElementById('log');
-logEl.innerHTML = [
-  '<span>PS G:\\eye_space> python crimson_eye.py</span>',
-  '<span class="err">[ENGINE] Eye - Crimson :: 3D Spherical Ink ASCII (12,432 glyphs)</span>',
-  '<span class="ok">[SHADER] Gothic 3-Tone Xerox Ramp | 60.0 FPS | Cursor Hook: ON</span>',
-  '<span class="dim">[MOUSE]  x=0.000 y=0.000 | yaw=0.00 pitch=0.00 | pupil=0.50</span>',
-  '<span class="dim">[LIDS]   blink every 3.2s | glitch band: idle</span>'
-].join('\n');
+EOF
+node --check script.js && echo "JS syntax OK"; grep -c "mouse-line\|typeLines\|setInterval" script.js
