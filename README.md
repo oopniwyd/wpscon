@@ -1,5 +1,4 @@
 # wpscon
- .gitignore
 # Eye - Crimson
 
 An animated crimson ASCII-style 3D eye, drawn on a canvas and shown inside a mock code editor and terminal. Created by Fwebyon11,11.
