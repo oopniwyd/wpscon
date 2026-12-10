@@ -1,6 +1,6 @@
 /* ---------- fit the 576x1024 layout to any screen ---------- */
 const frame = document.getElementById('frame');
-function fit(){
+function 
   const vw = document.documentElement.clientWidth || innerWidth;
   const vh = document.documentElement.clientHeight || innerHeight;
   const s = Math.min(vw / 576, vh / 1024);
