@@ -1,1 +1,7 @@
- 
+crimson_eye_full.html
+*.png
+*.jpg
+.DS_Store
+Thumbs.db
+planet.*
+.env
