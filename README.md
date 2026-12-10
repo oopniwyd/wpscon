@@ -6,7 +6,7 @@ An animated crimson ASCII-style 3D eye, drawn on a canvas and shown inside a moc
 ## Live demo
 
 Once GitHub Pages is enabled for this repository, the page is available at:
-`https://YOUR_USERNAME.github.io/crimson-eye/`
+`https://oopniwyd.github.io/wpscon/`
 
 ## Files
 
@@ -19,7 +19,7 @@ Once GitHub Pages is enabled for this repository, the page is available at:
 
 ## Running locally
 
-No build step and no dependencies. Put the three files in one folder and open `index.html` in a modern browser.
+No build step or dependencies are required. Open `index.html` in a modern browser, or serve this folder with any static web server.
 
 The layout is designed for a 576×1024 portrait frame. It scales and centres itself to fit any screen, including phones.
 
@@ -29,7 +29,7 @@ The layout is designed for a 576×1024 portrait frame. It scales and centres its
 - **Blinks:** the eye blinks about every 3 seconds.
 - **Gaze:** the eye wanders on its own. Moving the mouse or touching the canvas steers it for about 2.5 seconds.
 - **Glitch:** occasional horizontal row shifts.
-- **Terminal:** a typed startup log and a live readout of gaze and pupil values.
+- **Terminal:** startup status and a live readout of gaze and pupil values.
 - **Search bar:** type a query and choose Google, Wikipedia or YouTube. Results open in a new tab.
 
 ## Tuning

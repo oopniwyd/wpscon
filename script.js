@@ -1,4 +1,3 @@
-cd /mnt/user-data/outputs && cat > script.js <<'EOF'
 /* ---------- fit the 576x1024 layout to any screen ---------- */
 const frame = document.getElementById('frame');
 
@@ -25,7 +24,7 @@ logEl.innerHTML = [
   '<span>PS G:\\eye_space> python crimson_eye.py</span>',
   '<span class="err">[ENGINE] Eye - Crimson :: 3D Spherical Ink ASCII (12,432 glyphs)</span>',
   '<span class="ok">[SHADER] Gothic 3-Tone Xerox Ramp | 60.0 FPS | Cursor Hook: ON</span>',
-  '<span class="dim">[MOUSE]  x=0.000 y=0.000 | yaw=0.00 pitch=0.00 | pupil=0.50</span>',
+  '<span class="dim" id="readout">[MOUSE] x=0.000 y=0.000 | pupil=0.50</span>',
   '<span class="dim">[LIDS]   blink every 3.2s | glitch band: idle</span>'
 ].join('\n');
 
@@ -166,6 +165,7 @@ function render(t) {
 let last = performance.now();
 const t0 = last;
 let lastDraw = 0;
+let lastStatus = 0;
 let nextGaze = 0;
 
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -190,6 +190,11 @@ function update(now) {
   // pupil breathing
   S.tPupil = 0.35 + 0.3 * (0.5 + 0.5 * Math.sin(t * 0.9)) + 0.1 * Math.sin(t * 2.3);
   S.pupil += (S.tPupil - S.pupil) * Math.min(1, dt * 4);
+  if (now - lastStatus >= 100) {
+    document.getElementById('readout').textContent =
+      `[MOUSE] x=${S.gx.toFixed(3)} y=${S.gy.toFixed(3)} | pupil=${S.pupil.toFixed(2)}`;
+    lastStatus = now;
+  }
 
   // blinks every ~3.2s, 0.28s long
   if (t > S.nextBlink) {
@@ -258,5 +263,3 @@ gform.addEventListener('submit', e => {
   a.click();
   a.remove();
 });
-EOF
-node --check script.js && echo "JS syntax OK"; grep -c "mouse-line\|typeLines\|setInterval" script.js
