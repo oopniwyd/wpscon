@@ -1,0 +1,2 @@
+# wpscon
+ .gitignore
