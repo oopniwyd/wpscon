@@ -1,4 +1,3 @@
-
 /* ---------- fit the 576x1024 layout to any screen ---------- */
 const frame = document.getElementById('frame');
 function fit(){
@@ -17,17 +16,19 @@ fit();
 /* ---------- terminal text ---------- */
 const logEl = document.getElementById('log');
 const lines = [
-  {c:'',  t:'PS G:\\eye_space> python crimson_eye.py'},
+  {c:'',    t:'PS G:\\eye_space> python crimson_eye.py'},
   {c:'err', t:'[ENGINE] Eye - Crimson :: 3D Spherical Ink ASCII (12,432 glyphs)'},
   {c:'ok',  t:'[SHADER] Gothic 3-Tone Xerox Ramp | 60.0 FPS | Cursor Hook: ON'},
-  {c:'dim', t:'[MOUSE]  x=0.000 y=0.000 | yaw=0.00 pitch=0.00 | pupil=0.50'},
+  {c:'dim', id:'mouse-line', t:'[MOUSE]  x=0.000 y=0.000 | yaw=0.00 pitch=0.00 | pupil=0.50'},
   {c:'dim', t:'[LIDS]   blink every 3.2s | glitch band: idle'},
 ];
 let shown = 0;
 function typeLines(){
   if (shown < lines.length){
     const l = lines[shown++];
-    logEl.innerHTML += (l.c ? `<span class="${l.c}">` : '<span>') + l.t.replace(/</g,'&lt;') + '</span>\n';
+    const idAttr = l.id ? ` id="${l.id}"` : '';
+    const cls = l.c ? ` class="${l.c}"` : '';
+    logEl.insertAdjacentHTML('beforeend', `<span${idAttr}${cls}>${l.t.replace(/</g,'&lt;')}</span>\n`);
     setTimeout(typeLines, 380);
   }
 }
@@ -35,13 +36,15 @@ typeLines();
 
 /* ---------- eye canvas ---------- */
 const canvas = document.getElementById('eye');
-const ctx = canvas.getContext('2d');
+const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
 const CW = 4, CH = 5, FONT = 6;              // glyph cell size
 const COLS = Math.floor(canvas.width / CW);  // 139
 const ROWS = Math.floor(canvas.height / CH); // 74
 const W0 = COLS * CW, H0 = ROWS * CH;
-ctx.font = `bold ${FONT}px Consolas, "Courier New", monospace`;
-ctx.textBaseline = 'top';
+if (ctx){
+  ctx.font = `bold ${FONT}px Consolas, "Courier New", monospace`;
+  ctx.textBaseline = 'top';
+}
 const RAMP = " .:-=+*#%@";
 
 const S = {
@@ -141,9 +144,9 @@ function render(t){
   }
 }
 
-/* ---------- animation loop ---------- */
-let last = performance.now(), t0 = last;
-let rnd = (a,b) => a + Math.random() * (b - a);
+/* ---------- animation loop (state updates every frame, drawing capped at 30 fps) ---------- */
+let last = performance.now(), t0 = last, lastDraw = 0;
+const rnd = (a,b) => a + Math.random() * (b - a);
 let nextGaze = 0;
 
 function update(now){
@@ -181,7 +184,10 @@ function update(now){
     S.glitchUntil = t + 0.12;
   }
 
-  render(t);
+  if (ctx && now - lastDraw >= 1000 / 30){
+    render(t);
+    lastDraw = now;
+  }
   requestAnimationFrame(update);
 }
 requestAnimationFrame(update);
@@ -206,16 +212,24 @@ const ENGINES = {
   youtube: q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,
 };
 const gform = document.getElementById('gsearch');
+const gInput = gform.querySelector('input[name="q"]');
 gform.addEventListener('submit', e => {
   e.preventDefault();
-  const q = gform.q.value.trim();
+  const q = gInput.value.trim();
   if (!q) return;
   const key = (e.submitter && e.submitter.dataset.engine) || 'google';
-  window.open(ENGINES[key](q), '_blank', 'noopener');
+  // anchor click opens a new tab more reliably than window.open on phones
+  const a = document.createElement('a');
+  a.href = ENGINES[key](q);
+  a.target = '_blank';
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 });
 
 /* ---------- live terminal readout ---------- */
 setInterval(() => {
-  const m = logEl.querySelectorAll('span')[3];
-  if (m) m.textContent = `[MOUSE]  x=${(S.gx).toFixed(3)} y=${(S.gy).toFixed(3)} | yaw=${S.gx.toFixed(2)} pitch=${S.gy.toFixed(2)} | pupil=${S.pupil.toFixed(2)}`;
+  const m = document.getElementById('mouse-line');
+  if (m) m.textContent = `[MOUSE]  x=${S.gx.toFixed(3)} y=${S.gy.toFixed(3)} | yaw=${S.gx.toFixed(2)} pitch=${S.gy.toFixed(2)} | pupil=${S.pupil.toFixed(2)}`;
 }, 120);
