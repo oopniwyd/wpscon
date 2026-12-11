@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +7,6 @@
   <meta name="description" content="An animated crimson ASCII eye that follows your cursor.">
   <meta name="theme-color" content="#050506">
   <title>Eye - Crimson</title>
-  <script>
-    if (window.matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches) {
-      window.location.replace('desktop.html');
-    }
-  </script>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -46,7 +42,13 @@
       <div class="prompt"><span>PS G:\eye_space&gt;</span> <span class="cursor" aria-hidden="true"></span></div>
     </section>
 
-    <div class="search" role="note">EXTERNAL SEARCH DISABLED <span>·</span> NO VISITOR DATA IS SENT</div>
+    <form id="gsearch" class="search" role="search">
+      <label class="sr-only" for="search-query">Search the web</label>
+      <input id="search-query" name="q" type="search" placeholder="Search the web..." autocomplete="off">
+      <button type="submit" data-engine="google" aria-label="Search with Google">G</button>
+      <button type="submit" data-engine="wiki" aria-label="Search Wikipedia">W</button>
+      <button type="submit" data-engine="youtube" aria-label="Search YouTube">▶</button>
+    </form>
 
     <footer>MOVE YOUR CURSOR TO GUIDE THE EYE <span>·</span> BUILT IN ASCII</footer>
   </main>

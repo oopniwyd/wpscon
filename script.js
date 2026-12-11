@@ -235,3 +235,31 @@ function setGaze(e) {
 canvas.addEventListener('mousemove', setGaze);
 canvas.addEventListener('pointerdown', setGaze);
 canvas.addEventListener('touchmove', e => setGaze(e.touches[0]), { passive: true });
+
+/* ---------- web search: Google / Wikipedia / YouTube, each in a new tab ---------- */
+const ENGINES = {
+  google:  q => `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+  wiki:    q => `https://ar.wikipedia.org/w/index.php?search=${encodeURIComponent(q)}`,
+  youtube: q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`,
+};
+
+const gform = document.getElementById('gsearch');
+const gInput = gform.querySelector('input[name="q"]');
+
+gform.addEventListener('submit', e => {
+  e.preventDefault();
+
+  const q = gInput.value.trim();
+  if (!q) return;
+
+  const key = (e.submitter && e.submitter.dataset.engine) || 'google';
+
+  // anchor click opens a new tab more reliably than window.open on phones
+  const a = document.createElement('a');
+  a.href = ENGINES[key](q);
+  a.target = '_blank';
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
